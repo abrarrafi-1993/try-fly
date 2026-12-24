@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try Fly — Flights, Visa &amp; Tour Packages Bangladesh</title>
+  <meta name="description" content="Try Fly — Trusted travel agency in Dhaka, Bangladesh offering domestic tours, international holiday packages, air ticketing, visa processing, and Umrah packages." />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --dark: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--dark);
+    }
+    .btn-accent:hover { background: var(--accent-dark); color: var(--white); }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--white);
+    }
+    .btn-whatsapp:hover { background: #15803d; }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--white); border-color: var(--primary); color: var(--primary); }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--dark);
+      letter-spacing: -0.4px;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .logo small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px 22px;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 118, 110, 0.78) 100%),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white);
+      padding: 84px 0 110px;
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2vw, 19px);
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Quick Search Box */
+    .search-bar-wrap {
+      margin-top: -54px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .search-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) auto;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.25);
+      border-color: var(--primary);
+      background: var(--white);
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      padding: 28px 0 10px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .trust-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .trust-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .trust-item strong { display: block; font-size: 14px; color: var(--dark); }
+    .trust-item span { font-size: 12px; color: var(--muted); }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      color: var(--dark);
+      letter-spacing: -0.6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 580px;
+      margin-top: 6px;
+    }
+
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+
+    /* Package Grid */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .pkg-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+    }
+
+    .pkg-media {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+    }
+
+    .pkg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .pkg-card:hover .pkg-media img {
+      transform: scale(1.05);
+    }
+
+    .pkg-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .pkg-duration {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: var(--white);
+      color: var(--dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .pkg-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pkg-loc {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .pkg-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .pkg-perks {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .pkg-perks li {
+      font-size: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .pkg-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-label {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .price-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    /* Services */
+    .services-bg {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .service-emoji {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .service-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .service-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Stats Banner */
+    .stats-banner {
+      background: linear-gradient(135deg, var(--dark), #1e3a5f);
+      color: var(--white);
+      border-radius: 22px;
+      padding: 42px 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 6px;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stars {
+      color: var(--accent);
+      font-size: 16px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .reviewer {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--dark);
+    }
+
+    .reviewer span {
+      display: block;
+      font-weight: 500;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .info-row strong { display: block; color: var(--dark); font-size: 15px; }
+    .info-row span, .info-row a { color: var(--muted); font-size: 14px; }
+    .info-row a:hover { color: var(--primary); text-decoration: underline; }
+
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pay-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 46px 0 28px;
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-title {
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 80;
+      background: var(--whatsapp);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wa-float:hover { background: #15803d; transform: translateY(-2px); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .estimate-box {
+      background: var(--primary-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--dark);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 200;
+      transition: transform 0.25s ease;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .search-card { grid-template-columns: 1fr 1fr; }
+      .search-card .btn { grid-column: 1 / -1; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn-outline { display: none; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .hero { padding: 62px 0 92px; }
+      .search-card { grid-template-columns: 1fr; }
+      .form-2col { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark">&#9992;</div>
+        <div>
+          <span class="agency-name-text">Try Fly</span>
+          <small>Travels &amp; Holidays BD</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#packages">Packages</a>
+        <a href="#services">Visa &amp; Flights</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-outline">Custom Quote</a>
+        <button class="btn btn-primary" onclick="openBookingModal('Custom Trip Inquiry', 0)">Book Now</button>
+        <button class="menu-toggle" aria-label="Menu" onclick="toggleMobileMenu()">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#packages" onclick="toggleMobileMenu()">Tour Packages</a>
+      <a href="#services" onclick="toggleMobileMenu()">Visa &amp; Air Ticketing</a>
+      <a href="#reviews" onclick="toggleMobileMenu()">Traveler Reviews</a>
+      <a href="#contact" onclick="toggleMobileMenu()">Contact Dhaka Office</a>
+      <button class="btn btn-whatsapp" onclick="toggleMobileMenu(); openBookingModal('Quick WhatsApp Inquiry', 0)">Chat on WhatsApp</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">&#127463;&#127465; Try Fly Dhaka &middot; Domestic, International &amp; Umrah</div>
+        <h1>Fly Smart, Travel Further With Try Fly.</h1>
+        <p>From weekend escapes in Cox's Bazar and Sajek Valley to Thailand, Dubai, Malaysia, and Umrah—get transparent BDT packages, instant air tickets, and hassle-free visa support.</p>
+        <div class="hero-cta-row">
+          <a href="#packages" class="btn btn-accent">Explore Packages</a>
+          <button class="btn btn-whatsapp" onclick="openBookingModal('Visa & Air Ticket Assistance', 0)">&#128172; WhatsApp Booking</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK TRIP FINDER -->
+  <div class="container search-bar-wrap">
+    <form class="search-card" onsubmit="handleQuickSearch(event)">
+      <div class="field">
+        <label>Service Type</label>
+        <select id="q-type">
+          <option value="All">Holiday Packages</option>
+          <option value="Domestic">Domestic Tours (BD)</option>
+          <option value="International">International Tours</option>
+          <option value="Umrah">Umrah Packages</option>
+          <option value="Visa">Visa / Air Ticket</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Destination</label>
+        <input type="text" id="q-dest" placeholder="Cox's Bazar, Dubai, Bangkok..." />
+      </div>
+      <div class="field">
+        <label>Travel Date</label>
+        <input type="date" id="q-date" />
+      </div>
+      <div class="field">
+        <label>Travelers</label>
+        <select id="q-guests">
+          <option value="1">1 Traveler</option>
+          <option value="2" selected>2 Travelers</option>
+          <option value="4">Family (4)</option>
+          <option value="8">Group (8+)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Find &amp; Quote</button>
+    </form>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="container trust-strip">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">&#10003;</div>
+        <div>
+          <strong>Transparent BDT Pricing</strong>
+          <span>Zero hidden charges on packages</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">&#128706;</div>
+        <div>
+          <strong>Fast Visa Processing</strong>
+          <span>Thailand, Dubai, Malaysia &amp; more</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">&#128179;</div>
+        <div>
+          <strong>Easy Local Payments</strong>
+          <span>bKash, Nagad, Cards &amp; Bank</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">&#128222;</div>
+        <div>
+          <strong>24/7 Dhaka Support</strong>
+          <span>Direct WhatsApp trip desk</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOUR PACKAGES -->
+  <section id="packages">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Curated Trips</div>
+          <h2 class="section-title">Popular Tour Packages</h2>
+          <p class="section-sub">Handpicked hotels, smooth transfers, and guided sightseeing—ready to customize for couples, families, or corporate teams.</p>
+        </div>
+        <div class="filter-row" id="pkg-filters">
+          <button class="chip active" onclick="filterPackages('All', this)">All</button>
+          <button class="chip" onclick="filterPackages('Domestic', this)">Bangladesh</button>
+          <button class="chip" onclick="filterPackages('International', this)">International</button>
+          <button class="chip" onclick="filterPackages('Umrah', this)">Umrah</button>
+        </div>
+      </div>
+
+      <div class="pkg-grid" id="packages-grid"></div>
+    </div>
+  </section>
+
+  <!-- CORE SERVICES -->
+  <section id="services" class="services-bg">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Complete Travel Desk</div>
+          <h2 class="section-title">More Than Just Holidays</h2>
+          <p class="section-sub">One reliable Dhaka team for your flights, tourist visas, hotel bookings, and corporate travel.</p>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-emoji">&#9992;</div>
+          <h3>Air Ticketing</h3>
+          <p>Competitive fares on Biman, US-Bangla, NOVOAIR, Emirates, Qatar, Singapore Airlines, and Thai Airways with easy date changes.</p>
+          <span class="service-link" onclick="openBookingModal('Air Ticket Fare Inquiry', 0)">Check Flight Fares &rarr;</span>
+        </div>
+        <div class="service-card">
+          <div class="service-emoji">&#128196;</div>
+          <h3>Visa Assistance</h3>
+          <p>End-to-end document checklists, form filling, hotel/flight itinerary support, and submission for Thailand, Malaysia, UAE, Singapore &amp; Schengen.</p>
+          <span class="service-link" onclick="openBookingModal('Tourist Visa Processing', 0)">Start Visa Process &rarr;</span>
+        </div>
+        <div class="service-card">
+          <div class="service-emoji">&#128331;</div>
+          <h3>Umrah Packages</h3>
+          <p>Guided Economy and 5-Star Umrah packages from Dhaka with direct flights, close-to-Haram hotels, Ziyarah tours, and visa included.</p>
+          <span class="service-link" onclick="openBookingModal('Umrah Package Consultation', 145000)">Request Umrah Plan &rarr;</span>
+        </div>
+        <div class="service-card">
+          <div class="service-emoji">&#127970;</div>
+          <h3>Corporate &amp; Group Tours</h3>
+          <p>Annual office retreats in Cox's Bazar, Sylhet, or abroad with conference venues, group transport, and VAT-compliant invoicing.</p>
+          <span class="service-link" onclick="openBookingModal('Corporate Group Tour Proposal', 0)">Get Group Proposal &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BANNER -->
+  <section style="padding: 46px 0;">
+    <div class="container">
+      <div class="stats-banner">
+        <div>
+          <div class="stat-num">4,800+</div>
+          <div class="stat-label">Happy Bangladeshi Travelers</div>
+        </div>
+        <div>
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Tourist Visa Approval Rate</div>
+        </div>
+        <div>
+          <div class="stat-num">35+</div>
+          <div class="stat-label">Domestic &amp; Global Destinations</div>
+        </div>
+        <div>
+          <div class="stat-num">15 min</div>
+          <div class="stat-label">Average WhatsApp Response</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Traveler Stories</div>
+          <h2 class="section-title">What Our Guests Say</h2>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Booked a 5-day Bangkok &amp; Pattaya family trip with Try Fly along with our Thailand visas. Everything from Dhaka airport check-in to hotel pickup was smooth with zero surprises."</p>
+          <div class="reviewer">Tanvir Ahmed <span>Banani, Dhaka &middot; Thailand Family Tour</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"Try Fly organized our company retreat for 32 staff in Sylhet &amp; Srimangal. Great resort rooms, punctual AC transport, and proper corporate billing."</p>
+          <div class="reviewer">Nusrat Jahan <span>Gulshan, Dhaka &middot; Corporate Retreat</span></div>
+        </div>
+        <div class="review-card">
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">"My parents went on their 14-day Umrah package. Their Makkah hotel was walking distance from Haram and the guide stayed connected on WhatsApp daily."</p>
+          <div class="reviewer">Mahmudul Hasan <span>Uttara, Dhaka &middot; Umrah Package</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="services-bg">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Get In Touch</div>
+          <h2 class="section-title">Plan Your Next Trip With Try Fly</h2>
+          <p class="section-sub">Visit our Dhaka office or send your travel dates below for a custom itinerary within 30 minutes.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3 style="margin-bottom:18px; color:var(--dark);">Dhaka Office &amp; Hotline</h3>
+          <div class="info-row">
+            <span>&#128205;</span>
+            <div>
+              <strong>Office Address</strong>
+              <span id="office-address">House 18, Road 7, Banani, Dhaka 1213, Bangladesh</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <span>&#128222;</span>
+            <div>
+              <strong>Phone &amp; WhatsApp</strong>
+              <a id="office-phone" href="tel:+8801715854144">+880 1715-854144</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <span>&#9993;</span>
+            <div>
+              <strong>Email</strong>
+              <a id="office-email" href="mailto:info@tryflybd.com">info@tryflybd.com</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <span>&#128337;</span>
+            <div>
+              <strong>Office Hours</strong>
+              <span>Saturday – Thursday: 9:30 AM – 7:30 PM (WhatsApp 24/7)</span>
+            </div>
+          </div>
+
+          <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+            <strong style="font-size:13px; color:var(--dark);">Accepted Payment Methods</strong>
+            <div class="payment-badges">
+              <span class="pay-pill">bKash</span>
+              <span class="pay-pill">Nagad</span>
+              <span class="pay-pill">Visa / Mastercard</span>
+              <span class="pay-pill">City / BRAC Bank</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-box" onsubmit="handleContactSubmit(event)">
+          <h3 style="margin-bottom:16px; color:var(--dark);">Request a Free Custom Quote</h3>
+          <div class="form-2col">
+            <div class="field">
+              <label>Your Name</label>
+              <input type="text" id="c-name" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label>Phone / WhatsApp</label>
+              <input type="tel" id="c-phone" placeholder="017XX-XXXXXX" required />
+            </div>
+            <div class="field">
+              <label>Destination / Service</label>
+              <input type="text" id="c-dest" placeholder="e.g., Dubai Visa + 4N Package" required />
+            </div>
+            <div class="field">
+              <label>Approx. Travel Date</label>
+              <input type="date" id="c-date" />
+            </div>
+            <div class="field full">
+              <label>Notes (Budget, Travelers, Hotel Preference)</label>
+              <textarea id="c-notes" rows="3" placeholder="Tell us how many people are traveling and any preferences..."></textarea>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+            <button type="submit" class="btn btn-primary">Send Inquiry</button>
+            <button type="button" class="btn btn-whatsapp" onclick="sendContactToWhatsApp()">Send via WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title agency-name-text" style="font-size:18px;">Try Fly</div>
+          <p>Your dependable travel agency in Bangladesh for domestic getaways, outbound holiday packages, air tickets, visa support, and guided Umrah journeys.</p>
+        </div>
+        <div>
+          <div class="footer-title">Popular Destinations</div>
+          <ul class="footer-links">
+            <li><a href="#packages">Cox's Bazar &amp; Saint Martin</a></li>
+            <li><a href="#packages">Sajek Valley &amp; Sundarbans</a></li>
+            <li><a href="#packages">Thailand &amp; Malaysia</a></li>
+            <li><a href="#packages">Dubai &amp; Umrah</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-title">Services</div>
+          <ul class="footer-links">
+            <li><a href="#services">Domestic &amp; International Flights</a></li>
+            <li><a href="#services">Tourist Visa Assistance</a></li>
+            <li><a href="#services">Umrah Packages from Dhaka</a></li>
+            <li><a href="#contact">Corporate Group Bookings</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="yr"></span> <span class="agency-name-text">Try Fly</span>. All rights reserved.</span>
+        <span>Dhaka, Bangladesh</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="javascript:void(0)" class="wa-float" onclick="openBookingModal('General Travel Inquiry', 0)">
+    &#128172; WhatsApp Us
+  </a>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-backdrop" id="booking-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-pkg-title" style="color:var(--dark);">Book Package</h3>
+        <button class="close-btn" onclick="closeBookingModal()">&times;</button>
+      </div>
+
+      <form id="modal-form" onsubmit="handleModalSubmit(event)">
+        <div class="form-2col">
+          <div class="field full">
+            <label>Selected Package / Service</label>
+            <input type="text" id="m-pkg" readonly />
+          </div>
+          <div class="field">
+            <label>Your Name</label>
+            <input type="text" id="m-name" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" id="m-phone" placeholder="017XX-XXXXXX" required />
+          </div>
+          <div class="field">
+            <label>Preferred Date</label>
+            <input type="date" id="m-date" required />
+          </div>
+          <div class="field">
+            <label>Number of Travelers</label>
+            <input type="number" id="m-guests" min="1" max="50" value="2" oninput="updateEstimate()" required />
+          </div>
+        </div>
+
+        <div class="estimate-box" id="estimate-box">
+          <span style="font-size:13px; font-weight:700; color:var(--primary-dark);">Estimated Package Total</span>
+          <strong id="m-total" style="font-size:20px; color:var(--dark);">৳0</strong>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="submit" class="btn btn-primary">Confirm Request</button>
+          <button type="button" class="btn btn-whatsapp" onclick="bookViaWhatsApp()">Send on WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       TRY FLY SETTINGS — UPDATE YOUR DETAILS ANYTIME HERE
+       ============================================================ */
+    const AGENCY_CONFIG = {
+      name: "Try Fly",
+      whatsappNumber: "8801715854144",
+      displayPhone: "+880 1715-854144",
+      email: "info@tryflybd.com",
+      address: "House 18, Road 7, Banani, Dhaka 1213, Bangladesh"
+    };
+
+    /* ============================================================
+       TOUR PACKAGES — EDIT PRICES OR ADD NEW PACKAGES BELOW
+       ============================================================ */
+    const PACKAGES = [
+      {
+        title: "Cox's Bazar & Saint Martin Escape",
+        location: "Chattogram, Bangladesh",
+        category: "Domestic",
+        duration: "3 Days / 2 Nights",
+        price: 12500,
+        perks: ["Sea-View Hotel", "AC Bus / Flight Option", "Breakfast", "Ship Ticket"],
+        gradient: "linear-gradient(135deg, #0284c7, #0f766e)",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Sajek Valley Cloud Retreat",
+        location: "Rangamati, Bangladesh",
+        category: "Domestic",
+        duration: "3 Days / 2 Nights",
+        price: 8900,
+        perks: ["Hilltop Resort", "Chander Gari", "All Meals", "Guide"],
+        gradient: "linear-gradient(135deg, #065f46, #0d9488)",
+        img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Sundarbans Luxury Cruise",
+        location: "Khulna, Bangladesh",
+        category: "Domestic",
+        duration: "3 Days / 2 Nights",
+        price: 16500,
+        perks: ["AC Cabin Cruiser", "Forest Permit", "Full Board BBQ", "Armed Guard"],
+        gradient: "linear-gradient(135deg, #14532d, #15803d)",
+        img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Bangkok & Pattaya Getaway",
+        location: "Thailand",
+        category: "International",
+        duration: "5 Days / 4 Nights",
+        price: 58000,
+        perks: ["Return Air Ticket", "4-Star Hotel", "Coral Island Tour", "Airport Transfer"],
+        gradient: "linear-gradient(135deg, #b45309, #ea580c)",
+        img: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Dubai & Desert Safari Deluxe",
+        location: "United Arab Emirates",
+        category: "International",
+        duration: "5 Days / 4 Nights",
+        price: 92000,
+        perks: ["UAE Tourist Visa", "4-Star Hotel", "Desert Safari + BBQ", "Dhow Cruise"],
+        gradient: "linear-gradient(135deg, #1e3a8a, #d97706)",
+        img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "14-Day Guided Umrah Package",
+        location: "Makkah & Madinah",
+        category: "Umrah",
+        duration: "14 Days",
+        price: 145000,
+        perks: ["Umrah Visa", "Direct Flights", "Near-Haram Hotel", "Ziyarah Tour"],
+        gradient: "linear-gradient(135deg, #1e293b, #0f766e)",
+        img: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    let currentUnitPrice = 0;
+
+    function formatBDT(n) {
+      return '৳' + Number(n || 0).toLocaleString('en-IN');
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function applyConfig() {
+      document.querySelectorAll('.agency-name-text').forEach(el => el.textContent = AGENCY_CONFIG.name);
+      document.getElementById('office-address').textContent = AGENCY_CONFIG.address;
+
+      const phoneEl = document.getElementById('office-phone');
+      phoneEl.textContent = AGENCY_CONFIG.displayPhone;
+      phoneEl.href = 'tel:+' + AGENCY_CONFIG.whatsappNumber;
+
+      const emailEl = document.getElementById('office-email');
+      emailEl.textContent = AGENCY_CONFIG.email;
+      emailEl.href = 'mailto:' + AGENCY_CONFIG.email;
+
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      const defaultDate = new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0];
+      document.getElementById('q-date').value = defaultDate;
+      document.getElementById('c-date').value = defaultDate;
+      document.getElementById('m-date').value = defaultDate;
+    }
+
+    function renderPackages(filter = 'All', query = '') {
+      const grid = document.getElementById('packages-grid');
+      const q = query.trim().toLowerCase();
+
+      const items = PACKAGES.filter(p => {
+        const matchCat = filter === 'All' || p.category === filter;
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.location.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!items.length) {
+        const safeQ = esc(query);
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:40px; background:#fff; border-radius:16px; border:1px solid var(--border);">
+            <p style="color:var(--muted); margin-bottom:14px;">No preset package matched "${safeQ}". Try Fly builds custom trips to any destination!</p>
+            <button class="btn btn-primary" onclick="openBookingModal('Custom Trip Inquiry', 0)">Request Custom Quote</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(p => `
+        <article class="pkg-card">
+          <div class="pkg-media" style="background:${p.gradient};">
+            <img src="${p.img}" alt="${esc(p.title)}" loading="lazy" onerror="this.style.display='none'" />
+            <span class="pkg-tag">${esc(p.category)}</span>
+            <span class="pkg-duration">${esc(p.duration)}</span>
+          </div>
+          <div class="pkg-body">
+            <div class="pkg-loc">${esc(p.location)}</div>
+            <h3 class="pkg-title">${esc(p.title)}</h3>
+            <ul class="pkg-perks">
+              ${p.perks.map(perk => `<li>${esc(perk)}</li>`).join('')}
+            </ul>
+            <div class="pkg-footer">
+              <div>
+                <span class="price-label">Starting per person</span>
+                <span class="price-val">${formatBDT(p.price)}</span>
+              </div>
+              <button class="btn btn-primary" onclick="openBookingModal('${p.title.replace(/'/g, "\\'")}', ${p.price})">Book Now</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterPackages(cat, btn) {
+      document.querySelectorAll('#pkg-filters .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderPackages(cat);
+    }
+
+    function handleQuickSearch(e) {
+      e.preventDefault();
+      const type = document.getElementById('q-type').value;
+      const dest = document.getElementById('q-dest').value.trim();
+      const date = document.getElementById('q-date').value;
+      const guests = document.getElementById('q-guests').value;
+
+      if (type === 'Visa') {
+        openBookingModal(`Visa / Flight Inquiry${dest ? ': ' + dest : ''}`, 0, guests, date);
+        return;
+      }
+
+      document.querySelectorAll('#pkg-filters .chip').forEach(c => {
+        c.classList.toggle('active', c.textContent.trim() === (type === 'Domestic' ? 'Bangladesh' : type));
+      });
+      renderPackages(type, dest);
+      document.getElementById('packages').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openBookingModal(title, unitPrice, guests = 2, dateVal = '') {
+      currentUnitPrice = Number(unitPrice) || 0;
+      document.getElementById('modal-pkg-title').textContent = title;
+      document.getElementById('m-pkg').value = title;
+      document.getElementById('m-guests').value = guests;
+      if (dateVal) document.getElementById('m-date').value = dateVal;
+      updateEstimate();
+      document.getElementById('booking-modal').classList.add('open');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.remove('open');
+    }
+
+    function updateEstimate() {
+      const box = document.getElementById('estimate-box');
+      const guests = Math.max(1, Number(document.getElementById('m-guests').value) || 1);
+      if (currentUnitPrice > 0) {
+        box.style.display = 'flex';
+        document.getElementById('m-total').textContent = formatBDT(currentUnitPrice * guests);
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    function handleModalSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('m-name').value.trim();
+      closeBookingModal();
+      showToast(`Thank you, ${name}! Our Try Fly desk will contact you shortly.`);
+      document.getElementById('modal-form').reset();
+    }
+
+    function bookViaWhatsApp() {
+      const pkg = document.getElementById('m-pkg').value;
+      const name = document.getElementById('m-name').value.trim() || 'Traveler';
+      const phone = document.getElementById('m-phone').value.trim();
+      const date = document.getElementById('m-date').value;
+      const guests = document.getElementById('m-guests').value;
+      const est = currentUnitPrice > 0 ? `\nEst. Total: ${formatBDT(currentUnitPrice * guests)}` : '';
+
+      const msg = `Assalamu Alaikum ${AGENCY_CONFIG.name}! I want to inquire about:\nPackage: ${pkg}\nName: ${name}${phone ? '\nPhone: ' + phone : ''}\nDate: ${date}\nTravelers: ${guests}${est}`;
+      window.open(`https://wa.me/${AGENCY_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      e.target.reset();
+      showToast(`Quote request received, ${name}! Try Fly will reply within 30 minutes.`);
+    }
+
+    function sendContactToWhatsApp() {
+      const name = document.getElementById('c-name').value.trim() || 'Client';
+      const dest = document.getElementById('c-dest').value.trim() || 'Custom Tour';
+      const date = document.getElementById('c-date').value;
+      const notes = document.getElementById('c-notes').value.trim();
+      const msg = `Assalamu Alaikum ${AGENCY_CONFIG.name}!\nName: ${name}\nDestination: ${dest}\nDate: ${date}\nNotes: ${notes}`;
+      window.open(`https://wa.me/${AGENCY_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+
+    document.getElementById('booking-modal').addEventListener('click', e => {
+      if (e.target.id === 'booking-modal') closeBookingModal();
+    });
+
+    applyConfig();
+    renderPackages();
+  </script>
+</body>
+</html>
